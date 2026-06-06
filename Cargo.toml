@@ -1,0 +1,19 @@
+[workspace]
+members = [
+    "crates/bench-common",
+    "crates/tcp-rustls023",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rcgen = "0.14"
+rustls = { version = "0.23.40", default-features = false, features = ["std", "tls12", "aws_lc_rs", "ring", "prefer-post-quantum"] }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = { version = "0.26.4", default-features = false }
